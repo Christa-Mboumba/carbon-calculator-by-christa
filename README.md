@@ -25,3 +25,6 @@ Références : [ADEME Base Empreinte](https://base-empreinte.ademe.fr/), [Base C
 
 ## IA et validation
 IA générative utilisée pour structurer le modèle, écrire le code, documenter les hypothèses et proposer des tests. Calculs déterministes, aucune IA ne choisit un facteur réel. Trois tests unitaires de logique exécutés lors de la génération (conversion, absence de quantité, exclusion). Rendu navigateur, Python et Power BI à tester dans leur environnement. Ne constitue pas un bilan carbone certifié.
+
+## Plan d'action carbone
+Voir [PERFORMANCE.md](PERFORMANCE.md) : suivi des actions de réduction, responsables, échéances, dépenses et cibles. Cas fictif indépendant de l'inventaire.

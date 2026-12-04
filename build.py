@@ -20,3 +20,7 @@ with sqlite3.connect(root/'carbon.sqlite') as db:
         w=csv.writer(f);w.writerow(['company','inventory_year','boundary']+[c[0] for c in cur.description]);w.writerows([[doc['meta'].get('company'),doc['meta'].get('year'),doc['meta'].get('boundary'),*r] for r in cur])
     print(db.execute('SELECT scope, SUM(emissions_t) FROM reporting GROUP BY scope').fetchall())
     assert db.execute('PRAGMA integrity_check').fetchone()[0]=='ok'
+
+if __name__ == '__main__':
+    from advanced_build import build_advanced
+    build_advanced(root/'carbon.sqlite')
