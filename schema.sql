@@ -1,0 +1,2 @@
+CREATE TABLE inventory(id INTEGER PRIMARY KEY, code TEXT NOT NULL, label TEXT NOT NULL, unit TEXT, quantity REAL CHECK(quantity>=0), factor REAL CHECK(factor>=0), status TEXT CHECK(status IN ('included','missing','excluded')), source TEXT, year TEXT, geo TEXT, note TEXT);
+CREATE VIEW reporting AS SELECT *,substr(code,1,1) AS scope,CASE WHEN status='included' AND quantity IS NOT NULL AND factor IS NOT NULL THEN quantity*factor/1000.0 END AS emissions_t FROM inventory;
