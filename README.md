@@ -1,9 +1,11 @@
 # Carbon Calculator by Christa
 
+**[▶ Ouvrir l’application interactive en ligne](https://christa-mboumba.github.io/carbon-calculator-by-christa/)**
+
 Application web d’inventaire GES pour entreprises. Projet personnel assisté par IA, données de démonstration fictives.
 
 ## Démarrage
-Cloner ou télécharger ce dépôt puis ouvrir `index.html` dans un navigateur moderne. Aucun serveur requis. Pour publier : Settings → Pages → Deploy from a branch → main / (root). Le déploiement n’est pas confirmé.
+Cloner ou télécharger ce dépôt puis ouvrir `index.html` dans un navigateur moderne. Aucun serveur requis. Application publiée sur GitHub Pages.
 
 ## Fonctionnalités
 - Saisie annuelle, périmètre organisationnel et intensités par ETP et M€ de chiffre d'affaires.
