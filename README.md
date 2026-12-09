@@ -2,7 +2,9 @@
 
 **[Ouvrir l'application interactive](https://christa-mboumba.github.io/carbon-calculator-by-christa/)** · [Version historique](https://christa-mboumba.github.io/carbon-calculator-by-christa/legacy.html)
 
-Projet de portfolio de **Christa Mboumba Kondo**, orienté energy management et comptabilité carbone des organisations. Application autonome en français, responsive, sans serveur, ni dépendance externe à l'exécution. Prototype indépendant, non affilié à l'ADEME et non certifié. Aucun résultat ne constitue un BEGES réglementaire complet.
+Outil de comptabilité carbone des organisations et de pilotage de la décarbonation développé par **Christa Mboumba Kondo**. Application autonome en français, responsive, sans serveur ni dépendance externe à l'exécution. Projet indépendant, non affilié à l'ADEME et non certifié. Aucun résultat ne constitue un BEGES réglementaire complet.
+
+**Sources des facteurs :** [Guide sectoriel ADEME, énergie, p. 37](https://bilans-ges.ademe.fr/docutheque/Guide-Sectoriel-Agriculture-et-Agroalimentaire.ext#page=37) et [carburants, p. 40](https://bilans-ges.ademe.fr/docutheque/Guide-Sectoriel-Agriculture-et-Agroalimentaire.ext#page=40), coefficients historiques ; actualisation via la [Base Empreinte](https://base-empreinte.ademe.fr/). Données d'activité du cas de référence fictives, remplaçables par des données réelles documentées.
 
 ## Parcours en six étapes
 
