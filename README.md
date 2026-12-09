@@ -1,10 +1,10 @@
 # Carbon Lab by Christa — inventaire GES & décarbonation
 
-**[Ouvrir l'application interactive](https://christa-mboumba.github.io/carbon-calculator-by-christa/)** · [Version historique](https://christa-mboumba.github.io/carbon-calculator-by-christa/legacy.html)
+**[Ouvrir l'application interactive](https://christa-mboumba.github.io/carbon-calculator-by-christa/)**
 
 Outil de comptabilité carbone des organisations et de pilotage de la décarbonation développé par **Christa Mboumba Kondo**. Application autonome en français, responsive, sans serveur ni dépendance externe à l'exécution. Projet indépendant, non affilié à l'ADEME et non certifié. Aucun résultat ne constitue un BEGES réglementaire complet.
 
-**Sources des facteurs :** [Guide sectoriel ADEME, énergie, p. 37](https://bilans-ges.ademe.fr/docutheque/Guide-Sectoriel-Agriculture-et-Agroalimentaire.ext#page=37) et [carburants, p. 40](https://bilans-ges.ademe.fr/docutheque/Guide-Sectoriel-Agriculture-et-Agroalimentaire.ext#page=40), coefficients historiques ; actualisation via la [Base Empreinte](https://base-empreinte.ademe.fr/). Données d'activité du cas de référence fictives, remplaçables par des données réelles documentées.
+**Sources des facteurs :** [Guide sectoriel ADEME, énergie, p. 37](https://bilans-ges.ademe.fr/docutheque/Guide-Sectoriel-Agriculture-et-Agroalimentaire.ext#page=37) et [carburants, p. 40](https://bilans-ges.ademe.fr/docutheque/Guide-Sectoriel-Agriculture-et-Agroalimentaire.ext#page=40), coefficients historiques ; actualisation via la [Base Empreinte](https://base-empreinte.ademe.fr/). Les données d’activité sont saisies par l’utilisateur. L’application s’ouvre sur un inventaire vierge (aucune entreprise ou quantité préremplie). Les facteurs du catalogue sont verrouillés ; une saisie personnalisée documentée reste disponible.
 
 ## Parcours en six étapes
 
@@ -15,20 +15,11 @@ Outil de comptabilité carbone des organisations et de pilotage de la décarbona
 | 3. Collecte | 22 postes de collecte, filtre thématique, multi-lignes par poste, site, données mesurées/estimées/fournisseur, justificatifs et exclusions motivées |
 | 4. Facteurs et qualité | 8 coefficients historiques sourcés, millésime et géographie, contrôle de cohérence catalogue, contrôle des données manquantes et incertitudes |
 | 5. Réduction | Scénario par ligne, CAPEX, économies nettes OPEX, responsable, échéance, réduction simulée, retour simple |
-| 6. Rapport | Synthèse imprimable, détail des lignes, export CSV et JSON, réimport JSON, saisies conservées localement |
+| 6. Rapport | Synthèse imprimable, détail des lignes, export Excel (.xlsx), PDF via impression, CSV et JSON, réimport JSON, saisies conservées localement |
 
-## Cas de démonstration reproductible
+## Vérification des calculs
 
-Patrimoine tertiaire fictif : 3 bâtiments, 12 500 m², 120 ETP. Année de reporting illustrative : 2022. Les données d'activité, justificatifs, exclusions et incertitudes sont fictifs. Les coefficients sont des **exemples historiques**, pas des facteurs actuels validés pour cette organisation.
-
-| Activité | Quantité | Scope 1 | Scope 2 | Scope 3 (amont / pertes) |
-|---|---:|---:|---:|---:|
-| Gaz naturel | 180 000 kWh PCI | 36,180 t | — | 6,876 t |
-| Électricité | 240 000 kWh | — | 8,112 t | 4,368 t |
-| B7 | 12 000 L | 29,880 t | — | 7,320 t |
-| **Sous-total calculé** | | **66,060 t** | **8,112 t** | **18,564 t** |
-
-**92,736 tCO₂e comptabilisées sur 6 lignes**, 12/22 postes examinés (8 exclusions illustratives, 10 postes non résolus). Il ne s'agit pas de l'empreinte complète. Aucun chiffre n'est issu d'un employeur réel. Le millésime des coefficients B7 n'est pas renseigné dans le guide : la qualité signale ce point.
+Un jeu de données fictif est conservé uniquement pour les tests automatisés du moteur. Il n’est pas chargé à l’ouverture de l’outil.
 
 ## Méthodologie et traçabilité
 
