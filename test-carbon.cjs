@@ -1,0 +1,13 @@
+const test=require("node:test"),assert=require("node:assert/strict"),C=require("./carbon-core.js");
+const item=(x={})=>({...C.row("1.1"),quantity:1000,factor:.201,status:"included",...x});
+test("kg → t, zero explicite",()=>{assert.equal(C.emissions(item()),.201);assert.equal(C.emissions(item({quantity:0})),0)});
+test("donnée absente, négative, unité absente, exclusions",()=>{for(const x of [{quantity:null},{quantity:""},{quantity:-1},{factor:Infinity},{unit:""},{status:"excluded"},{status:"missing"}])assert.equal(C.emissions(item(x)),null)});
+test("les sous-postes manquants empêchent la clôture",()=>{const s=C.summarize([item(),item({status:"missing"})]);assert(s.missing.includes("1.1"));assert.equal(s.total,.201)});
+test("une exclusion sans justification reste non résolue",()=>{assert(C.summarize([item({status:"excluded"})]).missing.includes("1.1"));assert(!C.summarize([item({status:"excluded",note:"Aucune chaudière"})]).missing.includes("1.1"))});
+test("cas historique : gaz, électricité, gazole, composantes séparées",()=>{const d=C.demo(),s=C.summarize(d.rows,d.meta.year);assert(Math.abs(s.total-92.736)<1e-8);assert(Math.abs(s.scopes[1]-66.06)<1e-8);assert(Math.abs(s.scopes[2]-8.112)<1e-8);assert(Math.abs(s.scopes[3]-18.564)<1e-8);assert.equal(s.calculated,6);assert(s.missing.length>0);assert.equal(s.documented,0)});
+test("incertitude non renseignée n'est pas zéro",()=>{assert.equal(C.summarize([item()]).uncertainty,null);assert(Math.abs(C.summarize([item({uActivity:3,uFactor:4})]).uncertainty-.01005)<1e-10)});
+test("incompatibilité de catégorie du facteur",()=>assert.throws(()=>C.applyFactor(C.row("2.1"),C.factors[0])));
+test("intégrité du FE catalogue",()=>{const r=C.applyFactor(item(),C.factors[0]);assert(C.issues({...r,factor:1},"2022").some(x=>x.includes("catalogue modifié")))});
+test("scénario distinct, CAPEX et économies",()=>{const r=item(),s=C.scenario([r],{0:{pct:20,capex:500,saving:100}});assert(Math.abs(s.residual-.1608)<1e-10);assert.equal(s.payback,5);assert.equal(C.emissions(r),.201);assert.equal(C.scenario([r],{0:{pct:20,capex:10,saving:-5}}).payback,null)});
+test("aller-retour JSON et anciennes données",()=>{const d=C.demo();assert.equal(C.normalize(JSON.parse(JSON.stringify(d))).rows.length,d.rows.length);assert.equal(C.normalize({version:1,meta:{company:"Test"},rows:[item()]}).meta.company,"Test");assert.throws(()=>C.normalize({version:1,rows:[item({quantity:-10})]}))});
+test("CSV formule neutralisée",()=>assert.equal(C.csvCell("=1+1"),'"\'=1+1"'));
